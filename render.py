@@ -63,7 +63,7 @@ def legal_block():
 def premium_teaser(d):
     rows = "".join(f"""
     <div class="card row">
-      <div><div class="league">{t['league']} · {t['time']}</div>
+      <div><div class="league">{t['league']} · {t['time']} ({d.get('tz','UTC+2')})</div>
         <div class="match blur">{t['match']}</div></div>
       <div style="display:flex;align-items:center;gap:18px"><span class="lock">🔒</span>
         <div class="odds"><small>КОЕФ. / ODDS</small>{t['odds']}</div></div>
@@ -100,7 +100,7 @@ def free_pick(d):
     inner = f"""
     <div class="top"><div class="logo"><img src="{LOGO}"></div><div class="tag">Безплатно · Free</div></div>
     <h1 style="margin-top:48px;font-size:58px"><span class="gold">Безплатна</span> прогноза<span class="en" style="font-size:32px;margin-top:8px">Free tip of the day</span></h1>
-    <div class="league" style="margin-top:34px;font-size:28px">{d['league']} · {d['time']}</div>
+    <div class="league" style="margin-top:34px;font-size:28px">{d['league']} · {d['time']} ({d.get('tz','UTC+2')})</div>
     <div class="matchbig" style="font-size:88px;font-weight:900;text-transform:uppercase;line-height:1.02;margin-top:10px">{d['home']} <span class="gold">vs</span><br>{d['away']}</div>
     <div class="row" style="margin-top:56px;gap:22px">
       <div class="card" style="flex:1"><div class="league">Прогноза · Tip</div><div class="match" style="font-size:46px">{d['tip']}</div></div>
@@ -140,8 +140,8 @@ def high_value(d, story=False):
         <div style="font-size:20px;opacity:.75;margin-top:6px">ПРОМО цена · promo price</div></div>
       <div style="font-weight:900;font-size:{'96' if story else '84'}px;line-height:1;color:{BRAND['gold']}">{d['price']}€</div>
     </div>
-    <div style="margin-top:{'34' if story else '18'}px;font-weight:800;font-size:{'40' if story else '32'}px">⏰ Записване до <span class="gold">{d['deadline']}</span>
-      <span style="font-size:22px;opacity:.7;font-weight:600"> · sign up by {d['deadline']}</span></div>
+    <div style="margin-top:{'34' if story else '18'}px;font-weight:800;font-size:{'40' if story else '32'}px">⏰ Записване до <span class="gold">{d['deadline']}</span> <span style="font-size:0.7em">({d.get('tz','UTC+2')})</span>
+      <div style="font-size:22px;opacity:.7;font-weight:600;margin-top:4px">Sign-up deadline</div></div>
     <div class="cta" style="{'flex-direction:column;align-items:stretch;gap:30px' if story else ''}"><div class="btn" style="{'text-align:center' if story else ''}">{'👆 Натисни линка' if story else '👉 Плати от сторито ни'}<span class="sub">{'Tap the link' if story else 'Pay via our story'}</span></div>{legal_block()}</div>"""
     return page(1080, 1920 if story else 1350, inner, d.get("demo", True))
 
@@ -215,7 +215,7 @@ def who_wins(d):
     <div class="top"><div class="logo"><img src="{LOGO}"></div><div class="tag">{d['date']}</div></div>
     <div style="margin-top:56px" class="kicker">Твоята прогноза? · Your prediction?</div>
     <h1 style="font-size:96px;margin-top:10px">Кой ще<br><span class="gold">спечели?</span><span class="en" style="font-size:50px;margin-top:10px">Who wins?</span></h1>
-    <div class="league" style="margin-top:40px;font-size:26px">{d['league']} · {d['time']}</div>
+    <div class="league" style="margin-top:40px;font-size:26px">{d['league']} · {d['time']} ({d.get('tz','UTC+2')})</div>
     <div style="font-size:60px;font-weight:900;margin-top:10px;text-transform:uppercase">{d['home']} <span class="gold">vs</span> {d['away']}</div>
     <div class="row" style="gap:18px;margin-top:36px">{opt('1', d['home'], 'домакин · home')}{opt('X', 'Равен', 'draw')}{opt('2', d['away'], 'гост · away')}</div>
     <div class="cta"><div class="btn">💬 Пиши в коментарите<span class="sub">Comment 1, X or 2</span></div>{legal_block()}</div>"""
