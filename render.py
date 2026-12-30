@@ -99,9 +99,9 @@ def results_story(d):
 def free_pick(d):
     inner = f"""
     <div class="top"><div class="logo"><img src="{LOGO}"></div><div class="tag">Безплатно · Free</div></div>
-    <h1 style="margin-top:44px;font-size:92px"><span class="gold">Безплатна</span><br>прогноза<span class="en" style="font-size:46px;margin-top:8px">Free tip of the day</span></h1>
+    <h1 style="margin-top:48px;font-size:58px"><span class="gold">Безплатна</span> прогноза<span class="en" style="font-size:32px;margin-top:8px">Free tip of the day</span></h1>
     <div class="league" style="margin-top:34px;font-size:28px">{d['league']} · {d['time']}</div>
-    <div style="font-size:64px;font-weight:900;text-transform:uppercase;line-height:1.05;margin-top:10px">{d['home']} <span class="gold">vs</span><br>{d['away']}</div>
+    <div class="matchbig" style="font-size:88px;font-weight:900;text-transform:uppercase;line-height:1.02;margin-top:10px">{d['home']} <span class="gold">vs</span><br>{d['away']}</div>
     <div class="row" style="margin-top:56px;gap:22px">
       <div class="card" style="flex:1"><div class="league">Прогноза · Tip</div><div class="match" style="font-size:46px">{d['tip']}</div></div>
       <div class="odds" style="font-size:56px;padding:24px 30px"><small>КОЕФ. / ODDS</small>{d['odds']}</div>
@@ -243,7 +243,7 @@ TEMPLATES.update({
 def free_pick_story(d):
     html = free_pick(d)
     html = html.replace("height:1350px", "height:1920px")
-    html = html.replace('<h1 style="margin-top:44px;font-size:92px">', '<h1 style="margin-top:200px;font-size:120px">')
+    html = html.replace('<h1 style="margin-top:48px;font-size:58px">', '<h1 style="margin-top:220px;font-size:66px">').replace('class="matchbig" style="font-size:88px', 'class="matchbig" style="font-size:104px')
     return html
 TEMPLATES["free_pick_story"] = (free_pick_story, 1080, 1920)
 
