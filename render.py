@@ -240,6 +240,13 @@ TEMPLATES.update({
   "hv_won_story": (hv_won_story, 1080, 1920), "plan_result": (plan_result, 1080, 1350),
   "who_wins": (who_wins, 1080, 1350), "stat_list": (stat_list, 1080, 1350)})
 
+def free_pick_story(d):
+    html = free_pick(d)
+    html = html.replace("height:1350px", "height:1920px")
+    html = html.replace('<div style="margin-top:70px" class="kicker">Топ избор', '<div style="margin-top:160px" class="kicker">Топ избор')
+    return html
+TEMPLATES["free_pick_story"] = (free_pick_story, 1080, 1920)
+
 def render(name, data, out):
     fn, w, h = TEMPLATES[name]
     html = fn(data)
