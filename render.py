@@ -178,7 +178,7 @@ def free_won(d):
     <div class="row" style="gap:22px;margin-top:22px">
       <div class="card" style="flex:1"><div class="league">Прогноза · Tip</div><div class="match" style="font-size:42px">{d['tip']} ✅</div></div>
       <div class="odds" style="font-size:56px;padding:24px 30px"><small>КОЕФ. / ODDS</small>{d['odds']}</div></div>
-    <div class="cta"><div class="btn">Днешната е в сторито<span class="sub">Today's tip · in our story</span></div>{legal_block()}</div>"""
+    <div class="cta">{'' if d.get('no_story') else '<div class="btn">Днешната е в сторито<span class="sub">Today&#39;s tip · in our story</span></div>'}{legal_block()}</div>"""
     return page(1080, 1350, inner, d.get("demo", True))
 
 # ---------- Template 7: High Value won (story 1080x1920) ----------
