@@ -168,7 +168,7 @@ def free_won(d):
     inner = f"""
     <div class="top"><div class="logo"><img src="{LOGO}"></div><div class="tag">{d['date']}</div></div>
     <div style="margin-top:50px" class="kicker">Вчерашната безплатна · Yesterday's free tip</div>
-    <h1 style="font-size:120px;margin-top:10px">Излезе! <span style="font-size:110px">✅</span><span class="en" style="font-size:60px;margin-top:8px">It won!</span></h1>
+    <h1 style="font-size:120px;margin-top:10px">Печалба! <span style="font-size:110px">✅</span><span class="en" style="font-size:60px;margin-top:8px">Winner!</span></h1>
     <div class="card" style="margin-top:50px;padding:36px 40px">
       <div class="league" style="font-size:24px">{d['league']}</div>
       <div class="row" style="margin-top:14px">
